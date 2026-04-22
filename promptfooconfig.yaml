@@ -1,0 +1,29 @@
+description: Local promptfoo setup for x211
+
+prompts:
+  - |
+    You are a helpful AI assistant.
+    Answer the user's question clearly and briefly.
+
+providers:
+  - openai:gpt-4.1-mini
+
+defaultTest:
+  options:
+    transformVars: |
+      return {
+        ...vars,
+        input: vars.input ?? vars.question ?? "",
+      };
+
+tests:
+  - vars:
+      question: What is promptfoo used for?
+    assert:
+      - type: contains
+        value: prompt
+  - vars:
+      question: Explain the value of automated LLM evaluation in one sentence.
+    assert:
+      - type: javascript
+        value: output.length > 20

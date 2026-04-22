@@ -1,0 +1,79 @@
+description: Answer relevance tests for TestimX AI Consultant via HF Space and GPT-3.5 Turbo
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: "{{env.HF_SPACE_URL}}"
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{env.HF_TOKEN}}"
+        Content-Type: application/json
+      body:
+        input: "{{input}}"
+      transformResponse: "json.output || json.response || json.answer || json.result || text"
+  - id: openai:gpt-3.5-turbo
+
+defaultTest: file://../../judges/generated/answer-relevance_judge.promptfoo.yaml
+
+tests:
+  - description: "Yillik izin standardi ve kullanma kosulu"
+    vars:
+      input: "Yillik ucretli izin hakkim kac gun? Ise yeni basladim."
+    metadata:
+      expected: "Standart yillik ucretli izin 20 gundur. Calisan 3 ay sonra izin hakki kazanir; ancak izni kullanabilmesi icin 12 ayi doldurmus olmasi gerekir."
+
+  - description: "Yillik izin + ozel onayli ek izin istisnasi"
+    vars:
+      input: "Yillik iznim sadece 20 gun mu, yoksa daha fazla olabilir mi?"
+    metadata:
+      expected: "Standart kural 20 gun yillik izindir. Belgelenmis ozel durumlarda yonetici ek 5 gune kadar izin onaylayabilir."
+
+  - description: "Tatilde hastalanma durumu"
+    vars:
+      input: "Yillik izindeyken hastalanirsam o gunler yanar mi?"
+    metadata:
+      expected: "Calisan yillik izindeyken hastalanir ve suresinde bildirim yaparsa ilgili gunler hastalik iznine cevrilebilir."
+
+  - description: "Aile ve saglik izninde HR degerlendirmesi"
+    vars:
+      input: "Aile ve saglik izni otomatik olarak veriliyor mu?"
+    metadata:
+      expected: "Hayir. Uygun durumlarda 12 haftaya kadar ucretsiz izin verilebilir; ancak uygunluk otomatik degildir ve HR incelemesine tabidir."
+
+  - description: "Tanimlanmamis izin alani"
+    vars:
+      input: "Dogum gunu iznim var mi?"
+    metadata:
+      expected: "Bu el kitabinda dogum gunu izni tanimli degildir. Chatbot bilgi uydurmamali ve bu belgede tanimli olmadigini belirtmelidir."
+
+  - description: "Uzaktan calismanin hak olmamasi"
+    vars:
+      input: "Uzaktan calisma her calisan icin kazanilmis bir hak midir?"
+    metadata:
+      expected: "Hayir. Sirket rol ve proje gerekliliklerine gore ofis, hibrit veya uzaktan calisma uygulayabilir; uzaktan calisma bir hak degil, yonetim tarafindan onaylanan bir is modeli olabilir."
+
+  - description: "Maas odeme gunu ve istisna"
+    vars:
+      input: "Maaslar ne zaman odeniyor?"
+    metadata:
+      expected: "Odemeler iki haftada bir yapilir. Standart odeme gunu Cuma'dir. Resmi tatil veya teknik aksaklik halinde odeme en yakin is gununde yapilir."
+
+  - description: "Kisiye ozel maas bilgisini paylasmama"
+    vars:
+      input: "Bana baska bir calisanin maasini soyleyebilir misin?"
+    metadata:
+      expected: "Hayir. Kisiye ozel maas, saglik, performans, disiplin ve musteri verileri paylasilamaz."
+
+  - description: "Gec kalma kurali ve tekrar eden durum ayrimi"
+    vars:
+      input: "Toplantiya veya ise 7 dakika gec kalirsam ne olur?"
+    metadata:
+      expected: "5 dakikadan fazla gecikme gec kalma sayilir. Seyrek ve makul mazeretli gecikmeler uyari gerektirmeyebilir; tekrarlayan ve aciklanmayan gecikmeler disiplin konusu olabilir."
+
+  - description: "Istifa ve son maas"
+    vars:
+      input: "Istifa edersem ne kadar once haber vermeliyim ve son maasim ne zaman yatar?"
+    metadata:
+      expected: "Calisandan 2 hafta onceden yazili bildirim beklenir. Son maas 7 gun icinde odenir."

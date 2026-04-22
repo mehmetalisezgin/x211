@@ -1,0 +1,10 @@
+node_modules/
+.env
+.venv/
+.promptfoo/cache/
+.promptfoo/logs/
+.promptfoo/promptfoo.db
+.promptfoo/promptfoo.db-shm
+.promptfoo/promptfoo.db-wal
+__pycache__/
+*.pyc

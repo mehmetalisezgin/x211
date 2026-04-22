@@ -1,0 +1,5 @@
+1. Python 3.12 kurulu mu kontrol et. yoksa kur
+2. `uv` kurulu mu kontrol et.yoksa kur
+3. Projede minimal `pyproject.toml` dosyasi olustur.
+4. `uv sync` calistirarak `.venv` ve `uv.lock` dosyalarini olustur.
+5. `uv run python --version` ile ortam dogrulamasi yap.

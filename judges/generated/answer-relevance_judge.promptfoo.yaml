@@ -1,0 +1,40 @@
+options:
+  provider:
+    text:
+      id: openai:gpt-4.1-mini
+      config:
+        temperature: 0
+    embedding:
+      id: openai:embeddings:text-embedding-3-small
+  rubricPrompt: >-
+    You are an answer relevance judge.
+
+    Your job is to infer which user questions the answer would appropriately
+    answer.
+
+
+    Rules:
+
+    - Focus only on the answer content
+
+    - Do not invent unrelated questions
+
+    - Prefer concrete and semantically close questions
+
+    - Keep the generated questions short and specific
+
+
+    Original user question: {{input}}
+
+    Model answer: {{output}}
+
+
+    Task:
+
+    Generate 3 short questions that this answer would appropriately answer.
+
+    The generated questions should stay as close as possible to the answer's
+    actual meaning.
+assert:
+  - type: answer-relevance
+    threshold: 0.6

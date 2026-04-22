@@ -1,0 +1,19 @@
+1. Projeye `promptfoo` ve `dotenv` dev dependency olarak eklendi.
+2. `package.json` icine `promptfoo:eval`, `promptfoo:view`, `promptfoo:serve` ve `promptfoo:test` scriptleri eklendi.
+3. `promptfooconfig.yaml` dosyasi olusturularak temel prompt, provider ve test case tanimlari yapildi.
+4. `.env` icindeki `OPENAI_API` degerini `OPENAI_API_KEY` olarak da kullanabilmek icin `scripts/promptfoo-runner.mjs` dosyasi eklendi.
+5. `promptfoo` state, log ve cache dosyalarinin proje altindaki `.promptfoo` klasorunde tutulmasi saglandi.
+6. `README.md` icine kurulum, eval ve local viewer kullanim adimlari yazildi.
+7. `npm run promptfoo:eval` ile calisma kontrol edildi; komut basliyor ancak bu oturumda DNS/ag erisimi olmadigi icin OpenAI API cagrisinda `EAI_AGAIN` hatasi alindi.
+8. Akis sadeletirildi; terminalden dogrudan `npx promptfoo view` ile `http://localhost:15500` uzerinden Promptfoo UI kullanilacak sekilde README ve scriptler guncellendi.
+9. `testdata/factuality/factuality01.yaml` dosyasi, `HF_SPACE_URL` endpointine `POST` atan ve body icinde `{\"input\":\"...\"}` gonderen yapiyla hazirlandi.
+10. `testdata/factuality/factuality01.yaml` icindeki `factuality` assertion'lari icin grading provider olarak `openai:gpt-4` tanimlandi.
+11. Test YAML dosyalari `testdata/factuality`, `testdata/llm-rubric` ve `testdata/answer-relevance` altina ayrilarak proje yapisi duzenlendi.
+12. Non-deterministic test notlari eklendi.
+13. `factuality`: Model cevabinin gercek bilgilerle uyumlu olup olmadigini olcer; halusinasyon veya yanlis bilgi riskini kontrol etmek icin kullanilir.
+14. `llm-rubric`: Bir baska LLM'in onceden tanimlanmis kurallara gore cevabi puanlamasidir; ton, dogruluk, tamlik gibi daha yoruma acik kriterlerde kullanilir.
+15. `answer relevance`: Uretilen cevabin soruyla ne kadar alakali oldugunu olcer; modelin konudan sapip sapmadigini anlamak icin kullanilir.
+
+
+
+

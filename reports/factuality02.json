@@ -1,0 +1,14 @@
+{
+  "test_name": "factuality02",
+  "config_path": "/home/msezgin/x211/testdata/factuality/factuality02.yaml",
+  "status": "failed",
+  "passed_tests": 7,
+  "failed_tests": 3,
+  "total_tests": 10,
+  "total_tokens": 3244,
+  "duration_seconds": 2.83,
+  "return_code": 100,
+  "eval_id": "eval-T2Y-2026-04-21T18:42:51",
+  "started_at_utc": "2026-04-21T18:42:49.089360+00:00",
+  "report_generated_at_utc": "2026-04-21T18:42:51.918110+00:00"
+}

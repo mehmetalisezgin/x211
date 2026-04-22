@@ -1,0 +1,61 @@
+1-Install python 3.12
+2-Create Virtaul Environment
+3-Install uv 
+4-Create env file
+5-create toml file 
+6-sync with uv
+7-uv validation
+8-Create main.py and run
+9-create env file and add variables OPENAI_API, HF_TOKEN, HF_SPACE_URL
+
+*****************************
+10-Promptfoo entegrasyonu yapildi.
+   - npx promptfoo viewe dedigimizde terminal uzerinde localhost:15500 acilmali
+   yani framework bu port ile uyumlu olmali. 
+11-Factuality, llm-rubric- answer relavance testleri nedir ogrendik
+12-Factuality01.yaml dosyasini olusturduk. bu dosya test dosyasidir
+   testler slack den gonnderildi, provider olarak gpt4 secildi test type ise factuality
+13-factuality01.yaml file run edildi
+14-project kisminin duzenlenmesi yapildi yani ilgili folder larin create edilmesi ve daha duzneli bir yapildi
+15-test folderi altinda uc tane folder create edildi(factuality, llm-rubric, answer-relavance)
+16-factuality01.yaml daki testlerin aynisi icin factuality02.yaml file 
+   create edildi. Ayrica factuality score lari eklendi
+   factuality:
+      subset: 1
+      superset: 1
+      agree: 1
+      disagree: 0
+      differButFactual: 1
+
+17-LLM-Rubric testi nedir? llm-rubric01.yaml file create edin ve 10 tane test ekleyin gpt4
+
+**************************************************************************************************************************************************
+
+18-llm-rubric01.yaml file i olusturulduc(10 tane test create edildi)
+19-llm-rubric02.yaml file i olusturuldu (llm-rubric01 in aynisi, biraz daha soft olusturulmasi soylendi)
+20-pytest kurulumu yapildi uv ile kurulum yapilmali pip ile degil
+21-testdata folder i create edildi ve yaml file lar bu folder a eklendi
+22-tests folder i altinda factualitytest.py dosyasi create edildi amacimiz pytest kullanabilmek(her bir yaml file icin bir fonksiyin olusturuldu)
+22-tests folder i altinda llm-rubric.py dosyasi create edildi amacimiz pytest kullanabilmek
+
+**************************************************************************************************************************************************
+23-answer-relevance01.yaml file i olusutuldu 10 test ile birlikte
+24-answer-relevance02.yaml file i olusturuldu (answer-relevance01 in aynisi)
+25-answer relevance yaml dosyalari icinde bu isimde pytest file i crearte edildi
+
+***************************************************************************************************************************************************
+25-promptfoo yu baslatirken promptfoo-runner.mjs file ini baslatmamiz gerekiyor genellikle 
+   bu path de olur==> node scripts/promptfoo-runner.mjs view
+26-logs folder ini kontrol ettik, error loglari icinde data yoktu cunku error almadik bu yuzden 
+    erro almadigimizda logerrro file i create edilmemesi icin agenta komut verdik
+27-Report folder u olusturduk ki calisan testlerin bazi data larini tutmak icin
+    (toplam test sayisi, fail,pass test sayisi, token gibi datalar)
+28-answer-relavance test datasinin aynisinda bir tane daha create ettik yalniz fazladan bir tane provider(hakem) ekledik
+   bu hakem icin gpt 3.5 turboyu sectik ayrica pytestinide create edip calistirdik. 
+29-judges folder olusturmak istiyorum bu folder altinda uc tane file create etmek istiyorum bunlr sirasi ile 
+ansewr-relavance_judge
+promptfoo_judge
+llm-rubric_judge
+amacim bu assertion larin ne tur bir hakem olmalari gerektigini belirtmek ve gerekirse kolaylikla hakemlik rolunu 
+degistirmek istiyorum. ayrica bunlari yaml file e entegre etmeliyimki bu assertion type lar ne tur bir hakem 
+olmalari gerektigini anlasinlar.

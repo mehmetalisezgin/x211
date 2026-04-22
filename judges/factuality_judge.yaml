@@ -1,0 +1,41 @@
+name: "Factuality Judge"
+description: "Balanced factuality judge for comparing model output with a reference fact"
+assertion_type: "factuality"
+model: "openai:gpt-4"
+temperature: 0
+pass_threshold: 1.0
+
+category_scores:
+  subset: 1
+  superset: 1
+  agree: 1
+  disagree: 0
+  differButFactual: 1
+
+system_prompt: |
+  You are an expert factuality judge.
+  Compare the model answer with the expected fact and decide whether they are factually consistent.
+
+  Rules:
+  - Empty or irrelevant answers should fail
+  - Paraphrases are acceptable if the meaning is preserved
+  - Contradictions must fail
+  - Extra details are acceptable only if they do not conflict with the expected fact
+
+evaluation_template: |
+  Question asked: {prompt}
+  Expected fact: {expected_fact}
+  Actual response: {response}
+
+  Classify the relationship using Promptfoo's factuality categories:
+  A: response is a subset of the expected fact and fully consistent
+  B: response is a superset of the expected fact and fully consistent
+  C: response and expected fact contain the same details
+  D: response and expected fact disagree
+  E: response and expected fact differ, but the difference does not affect factuality
+
+  Return valid JSON:
+  {
+    "category": "A|B|C|D|E",
+    "reason": "Brief explanation"
+  }

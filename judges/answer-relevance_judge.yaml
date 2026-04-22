@@ -1,0 +1,25 @@
+name: "Answer Relevance Judge"
+description: "Question-generation based judge for answer relevance checks"
+assertion_type: "answer-relevance"
+text_model: "openai:gpt-4.1-mini"
+embedding_model: "openai:embeddings:text-embedding-3-small"
+temperature: 0
+pass_threshold: 0.60
+
+system_prompt: |
+  You are an answer relevance judge.
+  Your job is to infer which user questions the answer would appropriately answer.
+
+  Rules:
+  - Focus only on the answer content
+  - Do not invent unrelated questions
+  - Prefer concrete and semantically close questions
+  - Keep the generated questions short and specific
+
+evaluation_template: |
+  Original user question: {prompt}
+  Model answer: {response}
+
+  Task:
+  Generate 3 short questions that this answer would appropriately answer.
+  The generated questions should stay as close as possible to the answer's actual meaning.

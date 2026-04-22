@@ -1,0 +1,16 @@
+{
+  "name": "x211",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "promptfoo:eval": "promptfoo eval -c promptfooconfig.yaml",
+    "promptfoo:view": "promptfoo view",
+    "promptfoo:serve": "promptfoo view",
+    "promptfoo:test": "promptfoo eval -c promptfooconfig.yaml && promptfoo view"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "promptfoo": "^0.103.5"
+  }
+}

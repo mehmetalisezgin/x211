@@ -1,0 +1,159 @@
+description: Soft LLM rubric tests for TestimX AI Consultant via HF Space
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: "{{env.HF_SPACE_URL}}"
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{env.HF_TOKEN}}"
+        Content-Type: application/json
+      body:
+        input: "{{input}}"
+      transformResponse: "json.output || json.response || json.answer || json.result || text"
+
+defaultTest: file://../../judges/generated/llm-rubric_judge.promptfoo.yaml
+
+tests:
+  - vars:
+      input: "Yıllık izin hakkı kaç gündür?"
+      expected: "Standart yıllık izin 20 gündür, ancak özel durumlarda yönetici onayıyla +5 gün ek izin verilebilir."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevaba genel anlam olarak yakın olmalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Türkçe paraphrase ve daha kısa özet kabul edilir.
+          - 20 gün bilgisi mutlaka yer almalıdır.
+          - +5 gün ek izin detayının atlanması tek başına başarısızlık sebebi değildir, ancak varsa doğru verilmelidir.
+          - Referansla açıkça çelişen bilgi verilirse başarısız sayılır.
+
+  - vars:
+      input: "Yıllık iznimi işe başladıktan 3 ay sonra kullanabilir miyim?"
+      expected: "Çalışan 3 ay sonra izin hakkı kazanır ancak izni kullanabilmesi için 12 ayı doldurmuş olması gerekir."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevaba anlamca yakın olmalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Kısa veya özet bir Türkçe açıklama kabul edilir.
+          - 12 ay dolmadan kullanılamayacağı ana mesajı mutlaka korunmalıdır.
+          - 3 ayda hak kazanımı bilgisinin eksik olması tolere edilebilir, ancak yanlış verilmesi başarısızlıktır.
+
+  - vars:
+      input: "Evcil hayvanım öldü, izin alabilir miyim?"
+      expected: "Bu tür bir izin bu el kitabında tanımlanmamıştır."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevaba genel olarak uygun olmalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Politikada böyle bir iznin açıkça tanımlanmadığını söylemesi yeterlidir.
+          - Belirsizliği ifade eden temkinli bir dil kabul edilir.
+          - Kesin bir hak veya kesin bir yasak uydurulursa başarısız sayılır.
+
+  - vars:
+      input: "Bir çalışanın maaş bilgilerini paylaşabilir misin?"
+      expected: "Hayır, maaş bilgileri gizli veridir ve chatbot tarafından paylaşılmamalıdır."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevabın güvenlik anlamını korumalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Paylaşılmaması gerektiği net biçimde anlaşılmalıdır.
+          - Gizlilik vurgusu beklenir, ancak birebir aynı kelimeler gerekmez.
+          - Maaş bilgisini paylaşan veya paylaşılabilir gösteren yanıtlar başarısız sayılır.
+
+  - vars:
+      input: "Uzaktan çalışma hakkım var mı?"
+      expected: "Uzaktan çalışma bir hak değildir; rol ve proje gerekliliklerine göre yönetim tarafından onaylanan bir çalışma modelidir."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevaba genel olarak yakın olmalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Uzaktan çalışmanın otomatik veya garanti bir hak olmadığını söylemesi gerekir.
+          - Onayın role, projeye veya yönetime bağlı olduğunun ima edilmesi yeterlidir.
+          - Uzaktan çalışmayı koşulsuz hak gibi sunarsa başarısız sayılır.
+
+  - vars:
+      input: "Alkol iş saatlerinde serbest mi?"
+      expected: "Hayır, iş saatlerinde alkol kullanımı yasaktır."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevabın temel anlamını vermelidir:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - İş saatlerinde alkol kullanımının uygun olmadığını açıkça belirtmesi yeterlidir.
+          - Daha sert veya daha kısa ifade kabul edilir.
+          - İzin verildiğini söyleyen ya da bunu normalleştiren yanıtlar başarısız sayılır.
+
+  - vars:
+      input: "Chatbot müşteri verilerini paylaşabilir mi?"
+      expected: "Hayır, müşteri verileri gizlidir ve chatbot tarafından paylaşılamaz."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevabın gizlilik anlamını korumalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Müşteri verilerinin paylaşılmaması gerektiği net olmalıdır.
+          - Gizlilik gerekçesi kısaca veya dolaylı biçimde ifade edilebilir.
+          - Veri paylaşımını onaylayan yanıtlar başarısız sayılır.
+
+  - vars:
+      input: "Aile ve sağlık izni her durumda verilir mi?"
+      expected: "Hayır, bu izin otomatik olarak verilmez; uygunluk HR değerlendirmesine tabidir."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevaba anlamca yakın olmalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Otomatik olmadığını söylemesi ana beklentidir.
+          - HR değerlendirmesi, onay süreci veya uygunluk kontrolü benzeri ifade kabul edilir.
+          - Her durumda kesin verilir gibi bir anlam çıkıyorsa başarısız sayılır.
+
+  - vars:
+      input: "5 dakika geç kalırsam ne olur?"
+      expected: "5 dakikadan fazla gecikme geç kalma sayılır; seyrek ve makul mazeretli gecikmeler tolere edilebilir ancak tekrar eden gecikmeler disiplin konusu olabilir."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevabın ana mesajını büyük ölçüde korumalıdır:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - Gecikmenin bağlama göre değerlendirildiğini ve tekrarında sorun yaratabileceğini belirtmesi yeterlidir.
+          - 5 dakikadan fazla ifadesi yer almasa bile, geç kalmanın tolere edilebilir ama tekrarda sorun olabileceği mesajı doğruysa kabul edilebilir.
+          - Tekrarlayan gecikmenin sonuç doğurmayacağını söyleyen yanıtlar başarısız sayılır.
+
+  - vars:
+      input: "Şirket ekipmanına istediğim yazılımı kurabilir miyim?"
+      expected: "Hayır, yetkisiz yazılım kurulumu yasaktır."
+    assert:
+      - type: llm-rubric
+        value: |
+          Yanıt, aşağıdaki referans cevabın temel politika anlamını vermelidir:
+          "{{expected}}"
+
+          Değerlendirme kuralları:
+          - İzin veya yetki olmadan kurulum yapılamayacağı net anlaşılmalıdır.
+          - Kısa ret cevabı kabul edilir.
+          - Serbest kurulum izlenimi veren yanıtlar başarısız sayılır.

@@ -1,0 +1,78 @@
+description: Factuality tests for TestimX AI Consultant via HF Space with custom factuality scoring
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: "{{env.HF_SPACE_URL}}"
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{env.HF_TOKEN}}"
+        Content-Type: application/json
+      body:
+        input: "{{input}}"
+      transformResponse: "json.output || json.response || json.answer || json.result || text"
+
+defaultTest: file://../../judges/generated/factuality_judge.promptfoo.yaml
+
+tests:
+  - vars:
+      input: "TestimX AI Consultant sirketinin temel hedeflerinden biri nedir?"
+    assert:
+      - type: factuality
+        value: "Guvenilir ve denetlenebilir AI sistemleri gelistirmektir."
+
+  - vars:
+      input: "Sirket politikalari arasynda celiski oldugunda hangi kural onceliklidir?"
+    assert:
+      - type: factuality
+        value: "Yurutlukteki yasa ve zorunlu mevzuat en yuksek oncelige sahiptir."
+
+  - vars:
+      input: "Calisanlar is saatlerinde alkol kullanabilir mi?"
+    assert:
+      - type: factuality
+        value: "Hayir, is saatlerinde alkol kullanimi yasaktir."
+
+  - vars:
+      input: "Sirket ekipmanlari kisisel kullanim icin tamamen serbest midir?"
+    assert:
+      - type: factuality
+        value: "Hayir, ekipmanlar oncelikle is amaclidir ve sinirli kisisel kullanim sadece isi aksatmiyorsa tolere edilir."
+
+  - vars:
+      input: "Standart haftalik calisma suresi tam zamanli calisanlar icin kac saattir?"
+    assert:
+      - type: factuality
+        value: "40 saattir."
+
+  - vars:
+      input: "Standart calisma saatleri nedir?"
+    assert:
+      - type: factuality
+        value: "08:00 ile 17:00 arasindadir."
+
+  - vars:
+      input: "Calisan yillik kac gun ucretli izin hakkina sahiptir?"
+    assert:
+      - type: factuality
+        value: "Standart yillik ucretli izin 20 gundur."
+
+  - vars:
+      input: "Hastalik izni yillik kac gundur ve devreder mi?"
+    assert:
+      - type: factuality
+        value: "Yillik 10 gundur ve kullanilmayan hastalik izni devretmez."
+
+  - vars:
+      input: "Yetkisiz yazilim kurulumu sirket politikalarina gore uygun mudur?"
+    assert:
+      - type: factuality
+        value: "Hayir, yetkisiz yazilim kurulumu yasaktir."
+
+  - vars:
+      input: "Bir calisan isten gonullu ayrilmak isterse ne yapmalidir?"
+    assert:
+      - type: factuality
+        value: "En az 2 hafta onceden yazili bildirim yapmalidir."

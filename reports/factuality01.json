@@ -1,0 +1,14 @@
+{
+  "test_name": "factuality01",
+  "config_path": "/home/msezgin/x211/testdata/factuality/factuality01.yaml",
+  "status": "failed",
+  "passed_tests": 0,
+  "failed_tests": 10,
+  "total_tests": 10,
+  "total_tokens": null,
+  "duration_seconds": 242.48,
+  "return_code": 100,
+  "eval_id": "eval-OKv-2026-04-21T18:38:49",
+  "started_at_utc": "2026-04-21T18:38:46.489865+00:00",
+  "report_generated_at_utc": "2026-04-21T18:42:48.965956+00:00"
+}

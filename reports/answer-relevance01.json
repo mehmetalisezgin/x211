@@ -1,0 +1,14 @@
+{
+  "test_name": "answer-relevance01",
+  "config_path": "/home/msezgin/x211/testdata/answer-relevance/answer-relevance01.yaml",
+  "status": "failed",
+  "passed_tests": 3,
+  "failed_tests": 7,
+  "total_tests": 10,
+  "total_tokens": 6050,
+  "duration_seconds": 3.43,
+  "return_code": 1,
+  "eval_id": "eval-n7a-2026-04-21T18:09:40",
+  "started_at_utc": "2026-04-21T18:09:37.114193+00:00",
+  "report_generated_at_utc": "2026-04-21T18:09:40.545751+00:00"
+}
